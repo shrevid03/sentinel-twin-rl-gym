@@ -1,0 +1,1394 @@
+{
+ "steady": {
+  "best_fixed_policy": {
+   "review_threshold": 0.3,
+   "block_threshold": 0.75,
+   "max_auto_amount": 50400.0,
+   "review_new_device_over": 25200.0,
+   "review_spend_multiple": 0
+  },
+  "results": {
+   "held-out seeds": {
+    "agents": {
+     "random": {
+      "reward_inr": {
+       "mean": 5477929.69,
+       "ci95": 73654.70094766367
+      },
+      "fraud_lost_inr": {
+       "mean": 378523.2473333333,
+       "ci95": 50360.48995764088
+      },
+      "fraud_recall": {
+       "mean": 0.9382033333333333,
+       "ci95": 0.008644188145166796
+      },
+      "false_positive_rate": {
+       "mean": 0.047279999999999996,
+       "ci95": 0.0017012918353314687
+      },
+      "review_rate": {
+       "mean": 0.05085666666666666,
+       "ci95": 0.0017225272818241087
+      },
+      "churned": {
+       "mean": 0.9,
+       "ci95": 0.10918885884810649
+      },
+      "timeouts": {
+       "mean": 4.966666666666667,
+       "ci95": 2.8246947036064576
+      },
+      "episodes": 30
+     },
+     "approve-all": {
+      "reward_inr": {
+       "mean": -130294.15466666665,
+       "ci95": 233448.7930601794
+      },
+      "fraud_lost_inr": {
+       "mean": 6234898.624333333,
+       "ci95": 245842.1394613791
+      },
+      "fraud_recall": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "false_positive_rate": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "review_rate": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "churned": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "timeouts": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "episodes": 30
+     },
+     "block-all": {
+      "reward_inr": {
+       "mean": -2295612.2013333333,
+       "ci95": 102412.4428042627
+      },
+      "fraud_lost_inr": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "fraud_recall": {
+       "mean": 1.0,
+       "ci95": 0.0
+      },
+      "false_positive_rate": {
+       "mean": 1.0,
+       "ci95": 0.0
+      },
+      "review_rate": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "churned": {
+       "mean": 85.0,
+       "ci95": 0.0
+      },
+      "timeouts": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "episodes": 30
+     },
+     "review-all": {
+      "reward_inr": {
+       "mean": -1252691.779333333,
+       "ci95": 169193.88611911537
+      },
+      "fraud_lost_inr": {
+       "mean": 5200922.868333334,
+       "ci95": 176294.2270531214
+      },
+      "fraud_recall": {
+       "mean": 1.0,
+       "ci95": 0.0
+      },
+      "false_positive_rate": {
+       "mean": 1.0,
+       "ci95": 0.0
+      },
+      "review_rate": {
+       "mean": 1.0,
+       "ci95": 0.0
+      },
+      "churned": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "timeouts": {
+       "mean": 5294.833333333333,
+       "ci95": 6.469319730680945
+      },
+      "episodes": 30
+     },
+     "static rules (app default)": {
+      "reward_inr": {
+       "mean": 4785055.5956666665,
+       "ci95": 96114.7523124903
+      },
+      "fraud_lost_inr": {
+       "mean": 1239434.4939999997,
+       "ci95": 87591.34501155488
+      },
+      "fraud_recall": {
+       "mean": 0.7884266666666668,
+       "ci95": 0.014809827136831651
+      },
+      "false_positive_rate": {
+       "mean": 0.0028300000000000005,
+       "ci95": 0.0002813207699978513
+      },
+      "review_rate": {
+       "mean": 0.004346666666666666,
+       "ci95": 0.0003835431062208025
+      },
+      "churned": {
+       "mean": 0.9,
+       "ci95": 0.10918885884810649
+      },
+      "timeouts": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "episodes": 30
+     },
+     "best fixed policy (216-grid, tuned on train)": {
+      "reward_inr": {
+       "mean": 5917061.103666666,
+       "ci95": 48117.31756944792
+      },
+      "fraud_lost_inr": {
+       "mean": 26891.495333333332,
+       "ci95": 10863.187283048319
+      },
+      "fraud_recall": {
+       "mean": 0.9954266666666665,
+       "ci95": 0.0018791891323783935
+      },
+      "false_positive_rate": {
+       "mean": 0.027526666666666668,
+       "ci95": 0.0007588099559652802
+      },
+      "review_rate": {
+       "mean": 0.03301,
+       "ci95": 0.0009145709145283099
+      },
+      "churned": {
+       "mean": 0.9,
+       "ci95": 0.10918885884810649
+      },
+      "timeouts": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "episodes": 30
+     },
+     "adaptive heuristic": {
+      "reward_inr": {
+       "mean": 5780148.519999999,
+       "ci95": 56747.44832042397
+      },
+      "fraud_lost_inr": {
+       "mean": 144715.71466666664,
+       "ci95": 33679.580624054994
+      },
+      "fraud_recall": {
+       "mean": 0.9750133333333334,
+       "ci95": 0.005851037319119729
+      },
+      "false_positive_rate": {
+       "mean": 0.030520000000000002,
+       "ci95": 0.0009184276698943613
+      },
+      "review_rate": {
+       "mean": 0.035473333333333336,
+       "ci95": 0.0010571615856800453
+      },
+      "churned": {
+       "mean": 0.9,
+       "ci95": 0.10918885884810649
+      },
+      "timeouts": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "episodes": 30
+     },
+     "PPO seed 0": {
+      "reward_inr": {
+       "mean": 5884587.027333332,
+       "ci95": 48771.45080001644
+      },
+      "fraud_lost_inr": {
+       "mean": 62760.357,
+       "ci95": 15774.149758632824
+      },
+      "fraud_recall": {
+       "mean": 0.9892366666666667,
+       "ci95": 0.0027174889050026077
+      },
+      "false_positive_rate": {
+       "mean": 0.02554666666666667,
+       "ci95": 0.000980888731118494
+      },
+      "review_rate": {
+       "mean": 0.030696666666666667,
+       "ci95": 0.0011619666006371131
+      },
+      "churned": {
+       "mean": 0.9,
+       "ci95": 0.10918885884810649
+      },
+      "timeouts": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "episodes": 30
+     },
+     "PPO seed 1": {
+      "reward_inr": {
+       "mean": 5896643.699666667,
+       "ci95": 47817.025651357355
+      },
+      "fraud_lost_inr": {
+       "mean": 60353.475,
+       "ci95": 14239.023668044452
+      },
+      "fraud_recall": {
+       "mean": 0.9896866666666668,
+       "ci95": 0.0024620096210412373
+      },
+      "false_positive_rate": {
+       "mean": 0.02409,
+       "ci95": 0.0007072095945154538
+      },
+      "review_rate": {
+       "mean": 0.029320000000000006,
+       "ci95": 0.0007150982673409459
+      },
+      "churned": {
+       "mean": 0.9,
+       "ci95": 0.10918885884810649
+      },
+      "timeouts": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "episodes": 30
+     },
+     "PPO seed 2": {
+      "reward_inr": {
+       "mean": 5888838.617666665,
+       "ci95": 51585.43420055771
+      },
+      "fraud_lost_inr": {
+       "mean": 43859.155,
+       "ci95": 18121.454509909923
+      },
+      "fraud_recall": {
+       "mean": 0.9924733333333332,
+       "ci95": 0.003216533111491006
+      },
+      "false_positive_rate": {
+       "mean": 0.031889999999999995,
+       "ci95": 0.0007611002163383903
+      },
+      "review_rate": {
+       "mean": 0.03712666666666667,
+       "ci95": 0.0009442449698384071
+      },
+      "churned": {
+       "mean": 0.9,
+       "ci95": 0.10918885884810649
+      },
+      "timeouts": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "episodes": 30
+     }
+    },
+    "ppo_minus_best_fixed": {
+     "PPO seed 0": {
+      "mean": -32474.076333333272,
+      "ci95": 11297.359552302745,
+      "a_better": 5,
+      "n": 30
+     },
+     "PPO seed 1": {
+      "mean": -20417.40400000019,
+      "ci95": 8154.4627920849725,
+      "a_better": 6,
+      "n": 30
+     },
+     "PPO seed 2": {
+      "mean": -28222.486,
+      "ci95": 13640.314705533,
+      "a_better": 0,
+      "n": 30
+     }
+    }
+   },
+   "held-out tactics": {
+    "agents": {
+     "random": {
+      "reward_inr": {
+       "mean": 5655223.309,
+       "ci95": 49290.13048887477
+      },
+      "fraud_lost_inr": {
+       "mean": 261651.7383333333,
+       "ci95": 42974.78640045164
+      },
+      "fraud_recall": {
+       "mean": 0.9522200000000002,
+       "ci95": 0.008231154592604631
+      },
+      "false_positive_rate": {
+       "mean": 0.04834000000000001,
+       "ci95": 0.00175011773764858
+      },
+      "review_rate": {
+       "mean": 0.04821000000000001,
+       "ci95": 0.0017467778188727228
+      },
+      "churned": {
+       "mean": 1.0,
+       "ci95": 0.0
+      },
+      "timeouts": {
+       "mean": 0.9666666666666667,
+       "ci95": 0.699991417571908
+      },
+      "episodes": 30
+     },
+     "approve-all": {
+      "reward_inr": {
+       "mean": 311798.39133333333,
+       "ci95": 217579.2154441527
+      },
+      "fraud_lost_inr": {
+       "mean": 5817597.817666667,
+       "ci95": 223703.33215621937
+      },
+      "fraud_recall": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "false_positive_rate": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "review_rate": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "churned": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "timeouts": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "episodes": 30
+     },
+     "block-all": {
+      "reward_inr": {
+       "mean": -2323681.626,
+       "ci95": 107046.3885681382
+      },
+      "fraud_lost_inr": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "fraud_recall": {
+       "mean": 1.0,
+       "ci95": 0.0
+      },
+      "false_positive_rate": {
+       "mean": 1.0,
+       "ci95": 0.0
+      },
+      "review_rate": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "churned": {
+       "mean": 85.0,
+       "ci95": 0.0
+      },
+      "timeouts": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "episodes": 30
+     },
+     "review-all": {
+      "reward_inr": {
+       "mean": -852439.1243333332,
+       "ci95": 162461.5315783433
+      },
+      "fraud_lost_inr": {
+       "mean": 4825697.102333333,
+       "ci95": 166091.27190342097
+      },
+      "fraud_recall": {
+       "mean": 1.0,
+       "ci95": 0.0
+      },
+      "false_positive_rate": {
+       "mean": 1.0,
+       "ci95": 0.0
+      },
+      "review_rate": {
+       "mean": 1.0,
+       "ci95": 0.0
+      },
+      "churned": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "timeouts": {
+       "mean": 5299.2,
+       "ci95": 5.923693597670331
+      },
+      "episodes": 30
+     },
+     "static rules (app default)": {
+      "reward_inr": {
+       "mean": 5461529.247666667,
+       "ci95": 71624.37068273906
+      },
+      "fraud_lost_inr": {
+       "mean": 591180.0680000001,
+       "ci95": 60833.563763106715
+      },
+      "fraud_recall": {
+       "mean": 0.8912366666666666,
+       "ci95": 0.010049301719406323
+      },
+      "false_positive_rate": {
+       "mean": 0.008116666666666666,
+       "ci95": 0.000483589950109329
+      },
+      "review_rate": {
+       "mean": 0.007893333333333332,
+       "ci95": 0.00045322105167988803
+      },
+      "churned": {
+       "mean": 1.0,
+       "ci95": 0.0
+      },
+      "timeouts": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "episodes": 30
+     },
+     "best fixed policy (216-grid, tuned on train)": {
+      "reward_inr": {
+       "mean": 5863640.770333334,
+       "ci95": 44326.920763943104
+      },
+      "fraud_lost_inr": {
+       "mean": 129138.38866666668,
+       "ci95": 27519.264934708543
+      },
+      "fraud_recall": {
+       "mean": 0.9761199999999999,
+       "ci95": 0.004942435211210312
+      },
+      "false_positive_rate": {
+       "mean": 0.029789999999999997,
+       "ci95": 0.0008793727409189259
+      },
+      "review_rate": {
+       "mean": 0.030493333333333338,
+       "ci95": 0.0008737096797245893
+      },
+      "churned": {
+       "mean": 1.0,
+       "ci95": 0.0
+      },
+      "timeouts": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "episodes": 30
+     },
+     "adaptive heuristic": {
+      "reward_inr": {
+       "mean": 5757585.911666666,
+       "ci95": 49376.092266695654
+      },
+      "fraud_lost_inr": {
+       "mean": 210857.98766666662,
+       "ci95": 31001.091108959547
+      },
+      "fraud_recall": {
+       "mean": 0.9612199999999999,
+       "ci95": 0.005537384470427651
+      },
+      "false_positive_rate": {
+       "mean": 0.031549999999999995,
+       "ci95": 0.0009309081019374971
+      },
+      "review_rate": {
+       "mean": 0.03202666666666667,
+       "ci95": 0.0009827865975879338
+      },
+      "churned": {
+       "mean": 1.0,
+       "ci95": 0.0
+      },
+      "timeouts": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "episodes": 30
+     },
+     "PPO seed 0": {
+      "reward_inr": {
+       "mean": 5865575.540666666,
+       "ci95": 44748.479202272356
+      },
+      "fraud_lost_inr": {
+       "mean": 123974.1126666667,
+       "ci95": 30712.514031881947
+      },
+      "fraud_recall": {
+       "mean": 0.9771966666666666,
+       "ci95": 0.005533133243799565
+      },
+      "false_positive_rate": {
+       "mean": 0.027649999999999997,
+       "ci95": 0.0009623015657517531
+      },
+      "review_rate": {
+       "mean": 0.02845333333333333,
+       "ci95": 0.0009620713426521396
+      },
+      "churned": {
+       "mean": 1.0,
+       "ci95": 0.0
+      },
+      "timeouts": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "episodes": 30
+     },
+     "PPO seed 1": {
+      "reward_inr": {
+       "mean": 5868350.665999999,
+       "ci95": 41625.80463727783
+      },
+      "fraud_lost_inr": {
+       "mean": 132470.80633333334,
+       "ci95": 27840.333266823338
+      },
+      "fraud_recall": {
+       "mean": 0.9755366666666666,
+       "ci95": 0.004987924653481873
+      },
+      "false_positive_rate": {
+       "mean": 0.02818333333333333,
+       "ci95": 0.000695164833398432
+      },
+      "review_rate": {
+       "mean": 0.028873333333333338,
+       "ci95": 0.0006390931774803387
+      },
+      "churned": {
+       "mean": 1.0,
+       "ci95": 0.0
+      },
+      "timeouts": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "episodes": 30
+     },
+     "PPO seed 2": {
+      "reward_inr": {
+       "mean": 5857654.966666668,
+       "ci95": 44920.16802270499
+      },
+      "fraud_lost_inr": {
+       "mean": 123038.59766666668,
+       "ci95": 29228.56486655414
+      },
+      "fraud_recall": {
+       "mean": 0.9775299999999999,
+       "ci95": 0.005080641285072804
+      },
+      "false_positive_rate": {
+       "mean": 0.03354333333333334,
+       "ci95": 0.0010092860739934382
+      },
+      "review_rate": {
+       "mean": 0.03417666666666667,
+       "ci95": 0.0009867213035509195
+      },
+      "churned": {
+       "mean": 1.0,
+       "ci95": 0.0
+      },
+      "timeouts": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "episodes": 30
+     }
+    },
+    "ppo_minus_best_fixed": {
+     "PPO seed 0": {
+      "mean": 1934.7703333333445,
+      "ci95": 15276.56589603381,
+      "a_better": 18,
+      "n": 30
+     },
+     "PPO seed 1": {
+      "mean": 4709.895666666702,
+      "ci95": 9233.08794344505,
+      "a_better": 18,
+      "n": 30
+     },
+     "PPO seed 2": {
+      "mean": -5985.803666666616,
+      "ci95": 9589.490718006198,
+      "a_better": 4,
+      "n": 30
+     }
+    }
+   }
+  },
+  "behaviour": {
+   "by_staffing_level": {
+    "1.0": {
+     "days": 300,
+     "mean_review_threshold": 0.376,
+     "mean_auto_approve_limit": 41944,
+     "mean_new_device_limit": 17920
+    }
+   },
+   "distinct_policies_used": 10
+  }
+ },
+ "variable": {
+  "best_fixed_policy": {
+   "review_threshold": 0.4,
+   "block_threshold": 0.75,
+   "max_auto_amount": 50400.0,
+   "review_new_device_over": 25200.0,
+   "review_spend_multiple": 0
+  },
+  "results": {
+   "held-out seeds": {
+    "agents": {
+     "random": {
+      "reward_inr": {
+       "mean": 5308041.236,
+       "ci95": 80333.8385370082
+      },
+      "fraud_lost_inr": {
+       "mean": 539255.8420000001,
+       "ci95": 72978.8661782371
+      },
+      "fraud_recall": {
+       "mean": 0.9344733333333333,
+       "ci95": 0.009614256286015057
+      },
+      "false_positive_rate": {
+       "mean": 0.049890000000000004,
+       "ci95": 0.0016698016935050054
+      },
+      "review_rate": {
+       "mean": 0.053266666666666664,
+       "ci95": 0.0016507319764993793
+      },
+      "churned": {
+       "mean": 0.9,
+       "ci95": 0.10918885884810649
+      },
+      "timeouts": {
+       "mean": 46.733333333333334,
+       "ci95": 14.114669819822403
+      },
+      "episodes": 30
+     },
+     "approve-all": {
+      "reward_inr": {
+       "mean": -130294.15466666665,
+       "ci95": 233448.7930601794
+      },
+      "fraud_lost_inr": {
+       "mean": 6234898.624333333,
+       "ci95": 245842.1394613791
+      },
+      "fraud_recall": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "false_positive_rate": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "review_rate": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "churned": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "timeouts": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "episodes": 30
+     },
+     "block-all": {
+      "reward_inr": {
+       "mean": -2295612.2013333333,
+       "ci95": 102412.4428042627
+      },
+      "fraud_lost_inr": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "fraud_recall": {
+       "mean": 1.0,
+       "ci95": 0.0
+      },
+      "false_positive_rate": {
+       "mean": 1.0,
+       "ci95": 0.0
+      },
+      "review_rate": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "churned": {
+       "mean": 85.0,
+       "ci95": 0.0
+      },
+      "timeouts": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "episodes": 30
+     },
+     "review-all": {
+      "reward_inr": {
+       "mean": -1251731.3996666665,
+       "ci95": 177193.72879157483
+      },
+      "fraud_lost_inr": {
+       "mean": 5197366.2886666665,
+       "ci95": 185617.17018427202
+      },
+      "fraud_recall": {
+       "mean": 1.0,
+       "ci95": 0.0
+      },
+      "false_positive_rate": {
+       "mean": 1.0,
+       "ci95": 0.0
+      },
+      "review_rate": {
+       "mean": 1.0,
+       "ci95": 0.0
+      },
+      "churned": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "timeouts": {
+       "mean": 5275.633333333333,
+       "ci95": 31.164443959342815
+      },
+      "episodes": 30
+     },
+     "static rules (app default)": {
+      "reward_inr": {
+       "mean": 4785053.9290000005,
+       "ci95": 96115.1199240311
+      },
+      "fraud_lost_inr": {
+       "mean": 1239434.4939999997,
+       "ci95": 87591.34501155488
+      },
+      "fraud_recall": {
+       "mean": 0.7884266666666668,
+       "ci95": 0.014809827136831651
+      },
+      "false_positive_rate": {
+       "mean": 0.0028300000000000005,
+       "ci95": 0.0002813207699978513
+      },
+      "review_rate": {
+       "mean": 0.004346666666666666,
+       "ci95": 0.0003835431062208025
+      },
+      "churned": {
+       "mean": 0.9,
+       "ci95": 0.10918885884810649
+      },
+      "timeouts": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "episodes": 30
+     },
+     "best fixed policy (216-grid, tuned on train)": {
+      "reward_inr": {
+       "mean": 5889475.659666668,
+       "ci95": 53149.13022231658
+      },
+      "fraud_lost_inr": {
+       "mean": 112315.79299999998,
+       "ci95": 29243.019345182445
+      },
+      "fraud_recall": {
+       "mean": 0.9813800000000001,
+       "ci95": 0.004783413685672177
+      },
+      "false_positive_rate": {
+       "mean": 0.006143333333333333,
+       "ci95": 0.0003769178663948723
+      },
+      "review_rate": {
+       "mean": 0.011396666666666668,
+       "ci95": 0.0005283092261804945
+      },
+      "churned": {
+       "mean": 0.9,
+       "ci95": 0.10918885884810649
+      },
+      "timeouts": {
+       "mean": 0.2,
+       "ci95": 0.2377395464663441
+      },
+      "episodes": 30
+     },
+     "adaptive heuristic": {
+      "reward_inr": {
+       "mean": 5636164.308333334,
+       "ci95": 68741.84397374468
+      },
+      "fraud_lost_inr": {
+       "mean": 284942.0146666667,
+       "ci95": 50700.84654426248
+      },
+      "fraud_recall": {
+       "mean": 0.9747700000000001,
+       "ci95": 0.005856222783746664
+      },
+      "false_positive_rate": {
+       "mean": 0.03015666666666667,
+       "ci95": 0.0009135242290646277
+      },
+      "review_rate": {
+       "mean": 0.035120000000000005,
+       "ci95": 0.0010496359154214042
+      },
+      "churned": {
+       "mean": 0.9,
+       "ci95": 0.10918885884810649
+      },
+      "timeouts": {
+       "mean": 22.633333333333333,
+       "ci95": 7.737661765279595
+      },
+      "episodes": 30
+     },
+     "PPO seed 0": {
+      "reward_inr": {
+       "mean": 5860713.274,
+       "ci95": 53285.34556293599
+      },
+      "fraud_lost_inr": {
+       "mean": 112223.58133333335,
+       "ci95": 33789.85036780596
+      },
+      "fraud_recall": {
+       "mean": 0.9836066666666669,
+       "ci95": 0.004675621435108327
+      },
+      "false_positive_rate": {
+       "mean": 0.01706333333333333,
+       "ci95": 0.0019883497690257297
+      },
+      "review_rate": {
+       "mean": 0.02216,
+       "ci95": 0.0019543280690250834
+      },
+      "churned": {
+       "mean": 0.9,
+       "ci95": 0.10918885884810649
+      },
+      "timeouts": {
+       "mean": 2.3333333333333335,
+       "ci95": 1.2264822450072432
+      },
+      "episodes": 30
+     },
+     "PPO seed 1": {
+      "reward_inr": {
+       "mean": 5879616.247000002,
+       "ci95": 56337.02183435234
+      },
+      "fraud_lost_inr": {
+       "mean": 111997.67366666667,
+       "ci95": 33940.22099752111
+      },
+      "fraud_recall": {
+       "mean": 0.9823600000000001,
+       "ci95": 0.00469614217255266
+      },
+      "false_positive_rate": {
+       "mean": 0.01050333333333333,
+       "ci95": 0.0008043762254260447
+      },
+      "review_rate": {
+       "mean": 0.01574,
+       "ci95": 0.000807997555475988
+      },
+      "churned": {
+       "mean": 0.9,
+       "ci95": 0.10918885884810649
+      },
+      "timeouts": {
+       "mean": 0.9333333333333333,
+       "ci95": 0.7152793736544335
+      },
+      "episodes": 30
+     },
+     "PPO seed 2": {
+      "reward_inr": {
+       "mean": 5874470.096000001,
+       "ci95": 52436.48089036147
+      },
+      "fraud_lost_inr": {
+       "mean": 104104.81833333333,
+       "ci95": 31175.070589162988
+      },
+      "fraud_recall": {
+       "mean": 0.9847400000000002,
+       "ci95": 0.003977028935989926
+      },
+      "false_positive_rate": {
+       "mean": 0.015373333333333333,
+       "ci95": 0.0016775209397485982
+      },
+      "review_rate": {
+       "mean": 0.020573333333333332,
+       "ci95": 0.0015928919228898305
+      },
+      "churned": {
+       "mean": 0.9,
+       "ci95": 0.10918885884810649
+      },
+      "timeouts": {
+       "mean": 2.1,
+       "ci95": 1.3168214604192512
+      },
+      "episodes": 30
+     }
+    },
+    "ppo_minus_best_fixed": {
+     "PPO seed 0": {
+      "mean": -28762.385666666647,
+      "ci95": 16230.18576641643,
+      "a_better": 3,
+      "n": 30
+     },
+     "PPO seed 1": {
+      "mean": -9859.412666666602,
+      "ci95": 11736.773689469035,
+      "a_better": 5,
+      "n": 30
+     },
+     "PPO seed 2": {
+      "mean": -15005.563666666734,
+      "ci95": 18022.20643383407,
+      "a_better": 4,
+      "n": 30
+     }
+    }
+   },
+   "held-out tactics": {
+    "agents": {
+     "random": {
+      "reward_inr": {
+       "mean": 5554856.947000001,
+       "ci95": 67808.3382714378
+      },
+      "fraud_lost_inr": {
+       "mean": 362112.9556666666,
+       "ci95": 60652.552440949046
+      },
+      "fraud_recall": {
+       "mean": 0.9550166666666666,
+       "ci95": 0.006746992486112818
+      },
+      "false_positive_rate": {
+       "mean": 0.04745333333333333,
+       "ci95": 0.001320863747124371
+      },
+      "review_rate": {
+       "mean": 0.047490000000000004,
+       "ci95": 0.0012711755782757147
+      },
+      "churned": {
+       "mean": 1.0,
+       "ci95": 0.0
+      },
+      "timeouts": {
+       "mean": 46.86666666666667,
+       "ci95": 16.27928307420083
+      },
+      "episodes": 30
+     },
+     "approve-all": {
+      "reward_inr": {
+       "mean": 311798.39133333333,
+       "ci95": 217579.2154441527
+      },
+      "fraud_lost_inr": {
+       "mean": 5817597.817666667,
+       "ci95": 223703.33215621937
+      },
+      "fraud_recall": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "false_positive_rate": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "review_rate": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "churned": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "timeouts": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "episodes": 30
+     },
+     "block-all": {
+      "reward_inr": {
+       "mean": -2323681.626,
+       "ci95": 107046.3885681382
+      },
+      "fraud_lost_inr": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "fraud_recall": {
+       "mean": 1.0,
+       "ci95": 0.0
+      },
+      "false_positive_rate": {
+       "mean": 1.0,
+       "ci95": 0.0
+      },
+      "review_rate": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "churned": {
+       "mean": 85.0,
+       "ci95": 0.0
+      },
+      "timeouts": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "episodes": 30
+     },
+     "review-all": {
+      "reward_inr": {
+       "mean": -846202.5260000001,
+       "ci95": 158070.8947291372
+      },
+      "fraud_lost_inr": {
+       "mean": 4821512.971000001,
+       "ci95": 163766.2424392873
+      },
+      "fraud_recall": {
+       "mean": 1.0,
+       "ci95": 0.0
+      },
+      "false_positive_rate": {
+       "mean": 1.0,
+       "ci95": 0.0
+      },
+      "review_rate": {
+       "mean": 1.0,
+       "ci95": 0.0
+      },
+      "churned": {
+       "mean": 0.0,
+       "ci95": 0.0
+      },
+      "timeouts": {
+       "mean": 5314.5,
+       "ci95": 30.06514635399862
+      },
+      "episodes": 30
+     },
+     "static rules (app default)": {
+      "reward_inr": {
+       "mean": 5461440.713333332,
+       "ci95": 71641.28418691635
+      },
+      "fraud_lost_inr": {
+       "mean": 591180.0680000001,
+       "ci95": 60833.563763106715
+      },
+      "fraud_recall": {
+       "mean": 0.8912366666666666,
+       "ci95": 0.010049301719406323
+      },
+      "false_positive_rate": {
+       "mean": 0.008116666666666666,
+       "ci95": 0.000483589950109329
+      },
+      "review_rate": {
+       "mean": 0.007893333333333332,
+       "ci95": 0.00045322105167988803
+      },
+      "churned": {
+       "mean": 1.0,
+       "ci95": 0.0
+      },
+      "timeouts": {
+       "mean": 0.1,
+       "ci95": 0.14406065133952367
+      },
+      "episodes": 30
+     },
+     "best fixed policy (216-grid, tuned on train)": {
+      "reward_inr": {
+       "mean": 5879096.562666667,
+       "ci95": 45355.67170690269
+      },
+      "fraud_lost_inr": {
+       "mean": 156936.924,
+       "ci95": 29336.84330302503
+      },
+      "fraud_recall": {
+       "mean": 0.9735799999999999,
+       "ci95": 0.005327197990792483
+      },
+      "false_positive_rate": {
+       "mean": 0.013073333333333331,
+       "ci95": 0.0006188034708038791
+      },
+      "review_rate": {
+       "mean": 0.01407,
+       "ci95": 0.0006483001759686014
+      },
+      "churned": {
+       "mean": 1.0,
+       "ci95": 0.0
+      },
+      "timeouts": {
+       "mean": 1.3,
+       "ci95": 0.7814614072585303
+      },
+      "episodes": 30
+     },
+     "adaptive heuristic": {
+      "reward_inr": {
+       "mean": 5646734.085333334,
+       "ci95": 65211.96363219698
+      },
+      "fraud_lost_inr": {
+       "mean": 314684.8619999999,
+       "ci95": 49749.46744085502
+      },
+      "fraud_recall": {
+       "mean": 0.9612199999999999,
+       "ci95": 0.005537384470427651
+      },
+      "false_positive_rate": {
+       "mean": 0.03115,
+       "ci95": 0.000857272268610583
+      },
+      "review_rate": {
+       "mean": 0.03163333333333333,
+       "ci95": 0.0008959862546838403
+      },
+      "churned": {
+       "mean": 1.0,
+       "ci95": 0.0
+      },
+      "timeouts": {
+       "mean": 23.133333333333333,
+       "ci95": 8.366256413443168
+      },
+      "episodes": 30
+     },
+     "PPO seed 0": {
+      "reward_inr": {
+       "mean": 5858626.810666666,
+       "ci95": 48189.38321039657
+      },
+      "fraud_lost_inr": {
+       "mean": 160403.76066666667,
+       "ci95": 33013.511906551365
+      },
+      "fraud_recall": {
+       "mean": 0.9750099999999998,
+       "ci95": 0.005316801507950295
+      },
+      "false_positive_rate": {
+       "mean": 0.018773333333333333,
+       "ci95": 0.0012848776881127484
+      },
+      "review_rate": {
+       "mean": 0.01967,
+       "ci95": 0.0013086527549749198
+      },
+      "churned": {
+       "mean": 1.0,
+       "ci95": 0.0
+      },
+      "timeouts": {
+       "mean": 2.7,
+       "ci95": 1.3687778255188765
+      },
+      "episodes": 30
+     },
+     "PPO seed 1": {
+      "reward_inr": {
+       "mean": 5863399.121666667,
+       "ci95": 46211.793606944266
+      },
+      "fraud_lost_inr": {
+       "mean": 162763.53133333332,
+       "ci95": 35016.92032857922
+      },
+      "fraud_recall": {
+       "mean": 0.9743999999999998,
+       "ci95": 0.005322625559005567
+      },
+      "false_positive_rate": {
+       "mean": 0.015856666666666665,
+       "ci95": 0.0007766256438280551
+      },
+      "review_rate": {
+       "mean": 0.016836666666666666,
+       "ci95": 0.0008107735142078806
+      },
+      "churned": {
+       "mean": 1.0,
+       "ci95": 0.0
+      },
+      "timeouts": {
+       "mean": 1.7666666666666666,
+       "ci95": 0.9476246084117027
+      },
+      "episodes": 30
+     },
+     "PPO seed 2": {
+      "reward_inr": {
+       "mean": 5843819.231666667,
+       "ci95": 50927.16361978844
+      },
+      "fraud_lost_inr": {
+       "mean": 172206.25333333333,
+       "ci95": 39306.655400232055
+      },
+      "fraud_recall": {
+       "mean": 0.9745866666666665,
+       "ci95": 0.005531355335924512
+      },
+      "false_positive_rate": {
+       "mean": 0.01839666666666667,
+       "ci95": 0.0009938022835037754
+      },
+      "review_rate": {
+       "mean": 0.01933666666666667,
+       "ci95": 0.0010151229535781494
+      },
+      "churned": {
+       "mean": 1.0,
+       "ci95": 0.0
+      },
+      "timeouts": {
+       "mean": 2.6,
+       "ci95": 1.4052297721880496
+      },
+      "episodes": 30
+     }
+    },
+    "ppo_minus_best_fixed": {
+     "PPO seed 0": {
+      "mean": -20469.751999999862,
+      "ci95": 11548.015242243693,
+      "a_better": 4,
+      "n": 30
+     },
+     "PPO seed 1": {
+      "mean": -15697.440999999953,
+      "ci95": 14285.403077005836,
+      "a_better": 2,
+      "n": 30
+     },
+     "PPO seed 2": {
+      "mean": -35277.33099999987,
+      "ci95": 25247.538227759767,
+      "a_better": 4,
+      "n": 30
+     }
+    }
+   }
+  },
+  "behaviour": {
+   "by_staffing_level": {
+    "0.25": {
+     "days": 96,
+     "mean_review_threshold": 0.397,
+     "mean_auto_approve_limit": 50400,
+     "mean_new_device_limit": 25200
+    },
+    "1.0": {
+     "days": 116,
+     "mean_review_threshold": 0.393,
+     "mean_auto_approve_limit": 48517,
+     "mean_new_device_limit": 24331
+    },
+    "1.75": {
+     "days": 88,
+     "mean_review_threshold": 0.374,
+     "mean_auto_approve_limit": 40091,
+     "mean_new_device_limit": 13602
+    }
+   },
+   "distinct_policies_used": 7
+  }
+ }
+}

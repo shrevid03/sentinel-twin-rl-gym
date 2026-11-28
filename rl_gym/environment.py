@@ -30,7 +30,8 @@ from .library import load
 
 GRID_KEYS = list(GRID)
 NVEC = [len(GRID[k]) for k in GRID_KEYS]       # [3, 2, 3, 3, 4] -> 216 policies
-OBS_DIM = 22
+OBS_DIM = 23
+STAFFING = (0.25, 1.0, 1.75)   # share of normal review capacity on a short-staffed / normal / extra-staffed day
 
 
 def decide(risk, amount, new_device, spend_ratio, p):
@@ -51,11 +52,12 @@ class SentinelDefenseEnv(gym.Env):
     metadata = {"render_modes": []}
 
     def __init__(self, split="train", days=30, orders_per_day=200, attacks_per_day=0.3, review_capacity=12,
-                 max_wait=2, chargeback_delay=2, library=None):
+                 max_wait=2, chargeback_delay=2, staffing="steady", library=None):
         super().__init__()
         self.lib = library or load()
         self.split, self.days, self.n_good, self.lam = split, days, orders_per_day, attacks_per_day
         self.cap, self.max_wait, self.delay = review_capacity, max_wait, chargeback_delay
+        self.staffing = staffing   # "steady": always full capacity; "variable": capacity changes day to day (known each morning)
         self.traffic = self.lib["traffic"][split]
         camps = self.lib["attacks"][split]
         self.kinds = sorted({c["kind"] for c in camps})
@@ -76,6 +78,9 @@ class SentinelDefenseEnv(gym.Env):
         self.action = np.array([GRID[k].index(DEFAULT_POLICY[k]) if DEFAULT_POLICY[k] in GRID[k] else 0 for k in GRID_KEYS])
         self.churned = set()
         self.churn_seen = 0                  # churn is noticed a day later (no same-day label leak)
+        self.staff = 1.0                     # today's review capacity as a share of normal (known in the morning)
+        # staffing has its own random stream, so it never depends on what happened to today's orders
+        self.staff_rng = np.random.default_rng(int(self.np_random.integers(2**31)))
         self.queue = []                      # [order, day_held]
         self.pending_chargebacks = {}        # day -> ₹
         self.level = {k: 0 for k in self.kinds}
@@ -99,8 +104,9 @@ class SentinelDefenseEnv(gym.Env):
 
         # 1. yesterday's queue is worked first (orders held today wait at least until tomorrow)
         rev_fraud, rev_good = 0.0, 0
-        reviews_done = min(self.cap, len(self.queue))
-        for item in self.queue[:self.cap]:
+        cap = max(1, int(round(self.cap * self.staff)))
+        reviews_done = min(cap, len(self.queue))
+        for item in self.queue[:cap]:
             o = item[0]
             led["review_cost"] += R.REVIEW_COST
             if o["fraud"]:
@@ -108,7 +114,7 @@ class SentinelDefenseEnv(gym.Env):
             else:
                 led["revenue"] += R.MARGIN * o["amount"]
                 rev_good += 1
-        self.queue = self.queue[self.cap:]
+        self.queue = self.queue[cap:]
         timeouts, kept = 0, []
         for o, held in self.queue:
             if self.t - held >= self.max_wait:     # waited too long: goes through
@@ -172,6 +178,9 @@ class SentinelDefenseEnv(gym.Env):
         n = max(len(orders), 1)
         self.last = {"mix": mix / n, "hist": hist / n, "newdev": newdev / n, "high": high / n, "timeouts": timeouts,
                      "chargebacks": self.pending_chargebacks.pop(self.t, 0.0), "review_fraud": rev_fraud, "review_good": rev_good}
+        if self.staffing == "variable":   # staffing persists for a few days, then changes
+            if self.staff_rng.random() > 0.7:
+                self.staff = float(self.staff_rng.choice(STAFFING))
         r = R.reward(led)
         info.update(ledger={k: round(v, 2) for k, v in led.items()}, reward_inr=round(R.total(led), 2),
                     orders=len(orders), campaigns=[{k: c[k] for k in ("kind", "level")} | {"caught": round(c["caught_inr"] / c["fraud_inr"], 3) if c["fraud_inr"] else None} for c in camps],
@@ -194,6 +203,6 @@ class SentinelDefenseEnv(gym.Env):
             L["mix"], L["hist"], [L["newdev"], L["high"]],
             [len(self.queue) / (3 * self.cap), L["timeouts"] / self.cap,
              math.log1p(L["chargebacks"]) / 15, math.log1p(L["review_fraud"]) / 15, L["review_good"] / self.cap,
-             1 - self.churn_seen / max(len(self.accounts), 1), self.t / self.days],
+             1 - self.churn_seen / max(len(self.accounts), 1), self.t / self.days, self.staff / 2],
         ])
         return np.clip(o, -1.0, 5.0).astype(np.float32)

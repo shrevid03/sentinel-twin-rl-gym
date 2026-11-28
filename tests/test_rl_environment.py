@@ -36,10 +36,11 @@ def test_same_seed_same_trajectory(env):
     assert np.array_equal(runs[0], runs[1])
 
 
-def test_observation_never_contains_todays_labels(env):
+@pytest.mark.parametrize("staffing", ["steady", "variable"])
+def test_observation_never_contains_todays_labels(env, staffing):
     """Flip the fraud label of every order that can appear today: the observation after the step must not change
     (only the reward may). Labels reach the defender only later: chargebacks, review outcomes, churn."""
-    e = SentinelDefenseEnv(split="train", library=copy.deepcopy(env.lib))
+    e = SentinelDefenseEnv(split="train", library=copy.deepcopy(env.lib), staffing=staffing)
     e.reset(seed=3)
     for _ in range(5):
         e.step(e.action_space.sample())
