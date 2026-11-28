@@ -26,8 +26,8 @@ EVALS = Path(__file__).resolve().parent.parent / "evals"
 VALID_SEEDS = list(range(900, 910))   # training split, separate from the training rollouts' seeds
 
 
-def evaluate_model(model, vecnorm, split, seeds, lib, staffing="steady"):
-    env = SentinelDefenseEnv(split=split, library=lib, staffing=staffing)
+def evaluate_model(model, vecnorm, split, seeds, lib, staffing="steady", attacker="adaptive"):
+    env = SentinelDefenseEnv(split=split, library=lib, staffing=staffing, attacker=attacker)
     totals = []
     for s in seeds:
         obs, _ = env.reset(seed=s)
@@ -42,43 +42,48 @@ def evaluate_model(model, vecnorm, split, seeds, lib, staffing="steady"):
 
 
 class Curve(BaseCallback):
-    def __init__(self, every, lib, out, staffing):
+    def __init__(self, every, lib, out, staffing, attacker):
         super().__init__()
-        self.every, self.lib, self.out, self.next, self.staffing = every, lib, out, 0, staffing
+        self.every, self.lib, self.out, self.next, self.staffing, self.attacker = every, lib, out, 0, staffing, attacker
 
     def _on_step(self):
         if self.num_timesteps >= self.next:
             self.next += self.every
-            r = evaluate_model(self.model, self.model.get_env(), "train", VALID_SEEDS, self.lib, self.staffing)
+            r = evaluate_model(self.model, self.model.get_env(), "train", VALID_SEEDS, self.lib, self.staffing, self.attacker)
             self.out.append({"timesteps": int(self.num_timesteps), "val_reward_inr": round(r, 2)})
         return True
 
 
-def train(steps=300_000, seed=0, n_envs=8, lib=None, staffing="steady"):
+def model_name(staffing, attacker, seed):
+    return f"ppo_{staffing}_seed{seed}" if attacker == "adaptive" else f"ppo_{staffing}_{attacker}_seed{seed}"
+
+
+def train(steps=300_000, seed=0, n_envs=8, lib=None, staffing="steady", attacker="adaptive"):
     lib = lib or load()
-    venv = make_vec_env(lambda: SentinelDefenseEnv(split="train", library=lib, staffing=staffing), n_envs=n_envs, seed=seed)
+    venv = make_vec_env(lambda: SentinelDefenseEnv(split="train", library=lib, staffing=staffing, attacker=attacker), n_envs=n_envs, seed=seed)
     venv = VecNormalize(venv, norm_obs=True, norm_reward=True, gamma=0.99)
     model = PPO("MlpPolicy", venv, n_steps=240, batch_size=480, n_epochs=10, gamma=0.99, gae_lambda=0.95,
                 learning_rate=3e-4, ent_coef=0.01, clip_range=0.2, policy_kwargs={"net_arch": [64, 64]}, seed=seed, verbose=0)
     curve = []
     t0 = time.time()
-    model.learn(total_timesteps=steps, callback=Curve(max(steps // 20, 1), lib, curve, staffing))
+    model.learn(total_timesteps=steps, callback=Curve(max(steps // 20, 1), lib, curve, staffing, attacker))
     venv.training = False
     MODELS.mkdir(parents=True, exist_ok=True)
-    model.save(MODELS / f"ppo_{staffing}_seed{seed}")
-    venv.save(MODELS / f"ppo_{staffing}_seed{seed}_vecnorm.pkl")
-    return {"staffing": staffing, "seed": seed, "steps": steps, "seconds": round(time.time() - t0, 1), "curve": curve}
+    model.save(MODELS / model_name(staffing, attacker, seed))
+    venv.save(MODELS / f"{model_name(staffing, attacker, seed)}_vecnorm.pkl")
+    return {"staffing": staffing, "attacker": attacker, "seed": seed, "steps": steps, "seconds": round(time.time() - t0, 1), "curve": curve}
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--steps", type=int, default=300_000)
     ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
-    ap.add_argument("--staffing", choices=["steady", "variable"], nargs="+", default=["steady", "variable"])
+    ap.add_argument("--configs", nargs="+", default=["steady:adaptive", "variable:adaptive", "steady:probing"],
+                    help="staffing:attacker pairs")
     args = ap.parse_args()
     lib = load()
-    runs = [train(args.steps, s, lib=lib, staffing=st) for st in args.staffing for s in args.seeds]
+    runs = [train(args.steps, s, lib=lib, staffing=c.split(':')[0], attacker=c.split(':')[1]) for c in args.configs for s in args.seeds]
     for r in runs:
-        print(f"{r['staffing']} seed {r['seed']}: {r['steps']} steps in {r['seconds']}s; final validation reward Rs {r['curve'][-1]['val_reward_inr']:,.0f}")
+        print(f"{r['staffing']}/{r['attacker']} seed {r['seed']}: {r['steps']} steps in {r['seconds']}s; final validation reward Rs {r['curve'][-1]['val_reward_inr']:,.0f}")
     EVALS.mkdir(exist_ok=True)
     (EVALS / "learning_curve.json").write_text(json.dumps(runs, indent=1))

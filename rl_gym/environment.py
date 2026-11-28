@@ -27,10 +27,11 @@ from app.drill import GRID
 from app.twin import DEFAULT_POLICY
 from . import reward as R
 from .library import load
+from .prober import ProbingAttacker
 
 GRID_KEYS = list(GRID)
 NVEC = [len(GRID[k]) for k in GRID_KEYS]       # [3, 2, 3, 3, 4] -> 216 policies
-OBS_DIM = 23
+OBS_DIM = 26
 STAFFING = (0.25, 1.0, 1.75)   # share of normal review capacity on a short-staffed / normal / extra-staffed day
 
 
@@ -52,14 +53,17 @@ class SentinelDefenseEnv(gym.Env):
     metadata = {"render_modes": []}
 
     def __init__(self, split="train", days=30, orders_per_day=200, attacks_per_day=0.3, review_capacity=12,
-                 max_wait=2, chargeback_delay=2, staffing="steady", library=None):
+                 max_wait=2, chargeback_delay=2, staffing="steady", attacker="adaptive", library=None):
         super().__init__()
         self.lib = library or load()
         self.split, self.days, self.n_good, self.lam = split, days, orders_per_day, attacks_per_day
         self.cap, self.max_wait, self.delay = review_capacity, max_wait, chargeback_delay
+        self.attacker = attacker   # "adaptive" (campaign attacker only) or "probing" (plus a threshold-probing attacker)
         self.staffing = staffing   # "steady": always full capacity; "variable": capacity changes day to day (known each morning)
         self.traffic = self.lib["traffic"][split]
         camps = self.lib["attacks"][split]
+        quiet = [o["risk"] for c in camps if c["level"] == 2 for o in c["orders"] if o["fraud"] and o["risk"] < 0.3]
+        self.prober_risks = quiet or [0.05]
         self.kinds = sorted({c["kind"] for c in camps})
         self.camps = {(k, lvl): [c for c in camps if c["kind"] == k and c["level"] == lvl] for k in self.kinds for lvl in range(3)}
         self.accounts = sorted({o["account"] for o in self.traffic})
@@ -81,11 +85,12 @@ class SentinelDefenseEnv(gym.Env):
         self.staff = 1.0                     # today's review capacity as a share of normal (known in the morning)
         # staffing has its own random stream, so it never depends on what happened to today's orders
         self.staff_rng = np.random.default_rng(int(self.np_random.integers(2**31)))
+        self.prober = ProbingAttacker(self.prober_risks, np.random.default_rng(int(self.np_random.integers(2**31)))) if self.attacker == "probing" else None
         self.queue = []                      # [order, day_held]
         self.pending_chargebacks = {}        # day -> ₹
         self.level = {k: 0 for k in self.kinds}
         self.weight = {k: 1.0 for k in self.kinds}
-        self.last = {"mix": np.zeros(3), "hist": np.zeros(5), "newdev": 0.0, "high": 0.0, "timeouts": 0,
+        self.last = {"near_ok": 0.0, "held_above": 0.0, "nd_ok": 0.0, "mix": np.zeros(3), "hist": np.zeros(5), "newdev": 0.0, "high": 0.0, "timeouts": 0,
                      "chargebacks": 0.0, "review_fraud": 0.0, "review_good": 0}
         self.history = []
         return self._obs(), {}
@@ -141,11 +146,25 @@ class SentinelDefenseEnv(gym.Env):
             c = options_[int(rng.integers(len(options_)))]
             camps.append({"kind": k, "level": self.level[k], "fraud_inr": 0.0, "caught_inr": 0.0})
             orders += [dict(o, campaign=len(camps) - 1) for o in c["orders"]]
+        probe_orders = []
+        if self.prober is not None:   # it only learned from its own outcomes, delivered a day late (see prober.py)
+            for amount, risk, kind in self.prober.plan():
+                po = {"risk": risk, "amount": amount, "new_device": True, "spend_ratio": 0.6, "fraud": True, "account": None,
+                      "campaign": None, "probe_kind": kind}
+                probe_orders.append(po)
+            orders += probe_orders
 
         # 3. decide every order with today's policy
         mix, hist, newdev, high = np.zeros(3), np.zeros(5), 0, 0
+        cap = min(self.policy["max_auto_amount"], self.policy["review_new_device_over"])
+        near_ok = held_above = nd_ok = 0
         for o in orders:
             d = decide(o["risk"], o["amount"], o["new_device"], o["spend_ratio"], self.policy)
+            o["_d"] = d
+            if o["new_device"]:
+                nd_ok += d == 0
+                near_ok += d == 0 and 0.85 * cap <= o["amount"] <= cap
+                held_above += d == 1 and cap < o["amount"] <= 1.3 * cap
             mix[d] += 1
             hist[min(4, int(o["risk"] * 5))] += 1
             newdev += o["new_device"]
@@ -175,8 +194,10 @@ class SentinelDefenseEnv(gym.Env):
                 self.weight[c["kind"]] = max(0.25, self.weight[c["kind"]] * 0.7)
             elif caught < 0.2:
                 self.weight[c["kind"]] = min(4.0, self.weight[c["kind"]] * 1.5)
+        if self.prober is not None:
+            self.prober.receive([(o["amount"], o["_d"], o["probe_kind"]) for o in probe_orders])
         n = max(len(orders), 1)
-        self.last = {"mix": mix / n, "hist": hist / n, "newdev": newdev / n, "high": high / n, "timeouts": timeouts,
+        self.last = {"near_ok": near_ok / max(nd_ok, 1), "held_above": held_above / 10, "nd_ok": nd_ok / 20, "mix": mix / n, "hist": hist / n, "newdev": newdev / n, "high": high / n, "timeouts": timeouts,
                      "chargebacks": self.pending_chargebacks.pop(self.t, 0.0), "review_fraud": rev_fraud, "review_good": rev_good}
         if self.staffing == "variable":   # staffing persists for a few days, then changes
             if self.staff_rng.random() > 0.7:
@@ -188,7 +209,9 @@ class SentinelDefenseEnv(gym.Env):
                     fraud_intercepted_inr=sum(c["caught_inr"] for c in camps) + sum(o["amount"] for o in orders if o["fraud"] and o["campaign"] is None and decide(o["risk"], o["amount"], o["new_device"], o["spend_ratio"], self.policy) > 0),
                     good_orders=sum(not o["fraud"] for o in orders), good_flagged=sum(1 for o in orders if not o["fraud"] and decide(o["risk"], o["amount"], o["new_device"], o["spend_ratio"], self.policy) > 0),
                     reviews_done=reviews_done, held_today=int(mix[1]), queue=len(self.queue), churned=len(self.churned), timeouts=timeouts,
-                    attacker_levels=dict(self.level))
+                    attacker_levels=dict(self.level),
+                    prober={"orders": len(probe_orders), "stolen_inr": round(sum(o["amount"] for o in probe_orders if o["_d"] == 0), 2),
+                            "volume": self.prober.volume, "estimate_lo": round(self.prober.lo, 2)} if self.prober is not None else None)
         self.history.append(info)
         self.t += 1
         terminated = self.t >= self.days
@@ -203,6 +226,7 @@ class SentinelDefenseEnv(gym.Env):
             L["mix"], L["hist"], [L["newdev"], L["high"]],
             [len(self.queue) / (3 * self.cap), L["timeouts"] / self.cap,
              math.log1p(L["chargebacks"]) / 15, math.log1p(L["review_fraud"]) / 15, L["review_good"] / self.cap,
-             1 - self.churn_seen / max(len(self.accounts), 1), self.t / self.days, self.staff / 2],
+             1 - self.churn_seen / max(len(self.accounts), 1), self.t / self.days, self.staff / 2,
+             L["near_ok"], L["held_above"], L["nd_ok"]],
         ])
         return np.clip(o, -1.0, 5.0).astype(np.float32)
