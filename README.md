@@ -1,8 +1,46 @@
+# Sentinel RL Gym
+
+A reinforcement-learning environment, benchmark and verifier built on **Sentinel Twin** (the agent-payments risk layer described below). A defender chooses the fraud policy each simulated day; an attacker adapts to what gets caught; a review queue with limited capacity, delayed chargebacks and customer churn carry consequences forward. Every risk score comes from the shipped engine (GAT + known-fraud-neighbour signal + rules), scored once and replayed, so the environment runs at about 5,800 steps a second. Rewards are the merchant's rupees.
+
+- **Environment:** `rl_gym/environment.py` (`SentinelDefenseEnv`, Gymnasium; action = one of the defense drill's 216 policies per day). Attackers: the red team's eight campaign playbooks, and an optional **threshold-probing attacker** (`rl_gym/prober.py`) that learns the defender's limits from its own orders' outcomes, a day late, never from the policy.
+- **Verifier** (`tests/test_rl_environment.py`): Gymnasium `check_env`, determinism per seed, **no label leakage** (flipping today's fraud labels never changes the observation), reward equals the rupee ledger exactly, the decision rule matches the app's, the prober never reads the policy, and degenerate policies (approve-all, block-all, review-all) lose.
+- **Agents:** PPO (Stable-Baselines3) against random, approve/block/review-all, the app's default rules, the best fixed policy from the drill's 216-policy search (tuned on training seeds), a hand-written adaptive heuristic and, with variable staffing, a staffing-aware oracle.
+
+**Results** (₹ lakh per 30 days, 30 held-out episodes each; "held-out tactics" includes two attack tactics never seen in training; paired differences on the same episodes). Full tables, behaviour analysis and limitations: [evals/rl_results.md](evals/rl_results.md).
+
+| Attacker | Evaluation | App default rules | Best fixed policy | PPO (3 seeds) | PPO − best fixed (paired) | PPO better in |
+|---|---|---|---|---|---|---|
+| Campaign attacker (default) | held-out seeds | 47.9 | 59.2 | 58.9–59.1 | -0.28 to -0.03 | 2–17 / 30 |
+| Campaign attacker (default) | held-out tactics | 54.6 | 58.6 | 58.5–58.7 | -0.12 to +0.02 | 6–17 / 30 |
+| Campaign attacker, variable staffing | held-out seeds | 47.9 | 58.9 | 58.5–58.8 | -0.35 to -0.11 | 1–6 / 30 |
+| Campaign attacker, variable staffing | held-out tactics | 54.6 | 58.8 | 58.4–58.4 | -0.43 to -0.36 | 3–6 / 30 |
+| **Threshold-probing attacker** | held-out seeds | -28.6 | 32.6 | 37.1–37.9 | +4.44 to +5.28 | 30–30 / 30 |
+| **Threshold-probing attacker** | held-out tactics | -21.6 | 32.2 | 37.0–38.0 | +4.82 to +5.82 | 30–30 / 30 |
+
+Without an attacker that can learn the policy, the best fixed policy is already near-optimal and PPO ties it (even an oracle cannot beat it). Against the threshold-probing attacker every fixed policy becomes a target, and PPO wins in every held-out episode by keeping its limits moving.
+
+![PPO learning curves](evals/learning_curve.png)
+
+**Run it**
+
+```bash
+pip install -r requirements.txt -r requirements-rl.txt
+python -m rl_gym.library      # score the order library once with the real engine (~5 min)
+pytest tests/test_rl_environment.py
+python -m rl_gym.train        # PPO: three settings x 3 seeds (~15 min on a laptop CPU)
+python -m rl_gym.evaluate     # evals/rl_results.json, learning_curve.png, rollouts/*.jsonl
+python -m rl_gym.report       # evals/rl_results.md
+```
+
+Trained checkpoints (`rl_gym/models/`) and the scored library (`rl_gym/cache/`) are not committed; the commands above regenerate them.
+
+---
+
 # Sentinel Twin
 
 **An AI commerce system that detects a potential attack, explains the risk, tests its defenses against evolving threats, and stops unsafe transactions before real money moves, on Razorpay.**
 
-**Live demo:** https://sentinel-twin-razorpay.onrender.com · the guided tour opens on your first visit. It runs on a free server: the first load may take up to a minute if it was idle. The free demo keeps its data in a local database that starts fresh whenever the server restarts; with a persistent database (Postgres via `DATABASE_URL`) decisions, replays and the audit ledger survive restarts, as the durable-audit tests check.
+**Live demo of the app (without the RL gym):** https://sentinel-twin-razorpay.onrender.com · the guided tour opens on your first visit. It runs on a free server: the first load may take up to a minute if it was idle. The free demo keeps its data in a local database that starts fresh whenever the server restarts; with a persistent database (Postgres via `DATABASE_URL`) decisions, replays and the audit ledger survive restarts, as the durable-audit tests check.
 
 An AI shopping agent pays through Razorpay Checkout (UPI, cards, netbanking). A digital twin of the merchant's business checks every order with a graph attention network. An adaptive red team attacks a safe copy of the twin to find weaknesses, and a what-if simulator measures each fix, including its cost to good customers, before it goes live. By chat or voice, in 10 Indian languages.
 
