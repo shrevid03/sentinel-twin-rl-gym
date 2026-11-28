@@ -12,3 +12,9 @@ deploy/hf/space/
 
 # Render API key for deploying from this Mac (never committed)
 .render-key
+
+# RL gym: derived caches, models and rollouts
+rl_gym/cache/
+rl_gym/models/
+evals/rollouts/
+.venv/
